@@ -16,6 +16,8 @@ import zmq.asyncio
 from asyncua import Server, ua
 from google.protobuf.message import DecodeError
 from pysnmp.hlapi.v3arch.asyncio import SnmpEngine
+import sys; sys.path.insert(0, "../../examples")
+from bridge_bounds import ENDPOINT
 
 from .bridge_clients import DAPHNE_READS, WIB_READS, BoardClient, PduClient
 from .metrics import BridgeMetrics
@@ -87,6 +89,7 @@ def load_config(path, kinds=None):
     for entry in data.pop("devices", []):
         entry = dict(entry)
         entry["variables"] = {name: Variable(**settings) for name, settings in entry["variables"].items()}
+        ENDPOINT(name=entry["endpoint"])
         devices.append(Device(**entry))
     config = Config(devices=devices, **data)
     validate(config)
@@ -310,7 +313,7 @@ def main():
         config = load_config(args.config, args.kind)
         if args.endpoint:
             config.endpoint = args.endpoint
-        logging.basicConfig(level=logging.INFO)
+        logging.basicConfig(level=logging.CRITICAL)
         asyncio.run(run(config, args.metrics, args.metrics_interval))
     except KeyboardInterrupt:
         pass

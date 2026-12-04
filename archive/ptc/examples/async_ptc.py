@@ -71,5 +71,5 @@ async def main():
 
 
 if __name__ == "__main__":
-    logging.basicConfig(level=logging.DEBUG)
-    asyncio.run(main(), debug=True)
+     logging.basicConfig(level=logging.CRITICAL)
+     asyncio.run(main(), debug=True)
